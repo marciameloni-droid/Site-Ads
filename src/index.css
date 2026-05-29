@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-mono: "Fira Code", monospace;
+
+  /* Custom palette matching a elite ad agency look: deep Slate, Emerald ROI, Meta Blue, Google Multi */
+  --color-primary: #0F172A; /* Slate 900 */
+  --color-accent-meta: #0064E0; /* Meta ads blue */
+  --color-accent-google: #34A853; /* Google ads green of ROI */
+  --color-accent-google-blue: #4285F4; /* Google ads blue */
+  --color-gold: #F59E0B; /* Warm CTA orange-gold */
+}
+
+/* Custom scrollbar and ambient animation classes */
+@layer base {
+  body {
+    background-color: #0B0F19; /* Immersive premium dark slate canvas */
+    color: #F8FAFC; /* Slate 50 */
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-light {
+  background: rgba(30, 41, 59, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #FFFFFF 10%, #94A3B8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #FBE585 0%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-brand {
+  background: linear-gradient(135deg, #38BDF8 0%, #0064E0 50%, #34A853 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

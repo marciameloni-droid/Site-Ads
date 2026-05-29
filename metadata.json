@@ -1,0 +1,6 @@
+{
+  "name": "Simulador de ROI e Diagnóstico de Tráfego",
+  "description": "Landing page de alta performance para assessoria de tráfego pago, com simulador de ROI interativo, diagnóstico de negócios alimentado por inteligência artificial (Gemini) e área de treinamento.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
