@@ -131,10 +131,10 @@ export default function AgencyLogo({ className = "", size = 64, showText = true 
           </g>
 
           {/* Typography Text wrapper path arches */}
-          {/* Bottom text wrapping: RESULTADOS E ESCALA */}
-          <text fontSize="24" fontWeight="800" fontFamily="sans-serif" letterSpacing="4.5" fill="#FFFFFF">
-            <textPath href="#arcPathBottom" startOffset="50%" textAnchor="middle">
-              RESULTADOS E ESCALA
+          {/* Top text wrapping: ANÚNCIOS ONLINE E VENDAS */}
+          <text fontSize="21" fontWeight="900" fontFamily="sans-serif" letterSpacing="5" fill="#FFFFFF">
+            <textPath href="#arcPathTop" startOffset="50%" textAnchor="middle">
+              ANÚNCIOS ONLINE E VENDAS
             </textPath>
           </text>
 
@@ -151,8 +151,8 @@ export default function AgencyLogo({ className = "", size = 64, showText = true 
 
       {showText && (
         <div className="flex flex-col text-left">
-          <span className="font-display font-black text-xl leading-none tracking-tight text-white group-hover:text-amber-400 transition-colors">
-            Digital Ads <span className="text-amber-400">&</span> Sales
+          <span className="font-display font-black text-xl leading-none tracking-tight text-white group-hover:text-amber-400 transition-colors whitespace-nowrap">
+            Anúncios Online <span className="text-amber-400">e</span> Vendas
           </span>
           <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-emerald-400 font-extrabold leading-none mt-1">
             Resultados & Escala

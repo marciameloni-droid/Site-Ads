@@ -121,7 +121,7 @@ export default function Navigation({ currentPage = "home", setCurrentPage }: Nav
             ) : (
               <a
                 id="nav-cta-whatsapp"
-                href="https://wa.me/5548999999999?text=Ol%C3%A1!%20Vi%20seu%20site%20e%20gostaria%20de%20um%20diagn%C3%B3stico%20de%20tr%C3%A1fego%20pago%20para%20minha%20empresa."
+                href="https://wa.me/5511941589474?text=Olá!%20Vi%20seu%20site%20e%20gostaria%20de%20um%20diagnóstico%20de%20tráfego%20pago%20para%20minha%20empresa."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white text-sm font-semibold shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all hover:-translate-y-0.5 focus:outline-none"
@@ -174,7 +174,7 @@ export default function Navigation({ currentPage = "home", setCurrentPage }: Nav
               </a>
               <a
                 id="mobile-btn-whatsapp"
-                href="https://wa.me/5548999999999?text=Ol%C3%A1!%20Vi%20seu%20site%20e%20gostaria%20de%20um%20diagn%C3%B3stico%20de%20tr%C3%A1fego%20pago%20para%20minha%20empresa."
+                href="https://wa.me/5511941589474?text=Olá!%20Vi%20seu%20site%20e%20gostaria%20de%20um%20diagnóstico%20de%20tráfego%20pago%20para%20minha%20empresa."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center space-x-2 w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 text-white text-sm font-bold shadow-lg shadow-emerald-500/20"

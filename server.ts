@@ -52,11 +52,12 @@ app.post("/api/briefing", async (req, res) => {
       ticketPrice,
       monthlyBudget,
       challenges,
-      link,
+      businessSummary,
+      whatsapp,
     } = req.body;
 
-    if (!businessName || !segment || !primaryGoal || !ticketPrice || !monthlyBudget) {
-      return res.status(400).json({ error: "Preencha todos os campos obrigatórios." });
+    if (!businessName || !segment || !primaryGoal || !ticketPrice || !monthlyBudget || !businessSummary) {
+      return res.status(400).json({ error: "Preencha todos os campos obrigatórios, incluindo o Resumo do Negócio." });
     }
 
     const ai = getGeminiClient();
@@ -64,14 +65,15 @@ app.post("/api/briefing", async (req, res) => {
     const prompt = `
       Você é uma inteligência artificial especialista em tráfego pago (Meta Ads e Google Ads) trabalhando como assistente estratégico para a especialista da agência "Anúncios Online e Vendas" (link de contato: https://www.instagram.com/anunciosonlineevendas/).
       
-      Analise a seguinte empresa e seus objetivos de anúncio para criar uma Auditoria Express e Estratégia de Tráfego customizada de alta conversão:
+      Analise a seguinte empresa e seus objetivos de anúncio para criar uma Auditoria Express e Estratégia de Tráfego customizada de alta conversão em português do Brasil. Utilize as informações do nicho, desafios e o resumo do negócio fornecido para sugerir criativos específicos (ex: ganchos que citem o produto/serviço exato do cliente) e campanhas exatas que façam completo sentido para o modelo de venda dele:
       - Nome da Empresa: ${businessName}
       - Segmento/Nicho: ${segment}
+      - Resumo do Negócio (o que vende, cliente-alvo e faturamento): ${businessSummary}
       - Principal Objetivo: ${primaryGoal}
       - Ticket Médio do Produto/Serviço: R$ ${ticketPrice}
       - Orçamento de Anúncios Mensal Estimado: R$ ${monthlyBudget}
       - Desafios atuais relatados: ${challenges || "Não informados"}
-      - Link da Empresa (Instagram/Site/LPs): ${link || "Não informado"}
+      - WhatsApp de Contato do Lead: ${whatsapp || "Não informado"}
 
       Sua resposta DEVE ser um objeto JSON válido que siga estritamente o esquema fornecido.
       Seja realista, estratégico, use gatilhos mentais voltados para venda e persuasão empresarial, e termine com entusiasmo sobre o potencial invisível de faturamento que eles podem alcançar focando nas campanhas corretas.

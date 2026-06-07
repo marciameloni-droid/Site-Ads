@@ -85,12 +85,12 @@ export default function Footer() {
               <li className="flex items-center space-x-2.5">
                 <Smartphone className="w-4.5 h-4.5 text-emerald-400 shrink-0" />
                 <a
-                  href="https://wa.me/5548999999999"
+                  href="https://wa.me/5511941589474"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-all font-mono"
                 >
-                  +55 (48) 99999-9999
+                  +55 (11) 94158-9474
                 </a>
               </li>
               <li className="flex items-center space-x-2.5">

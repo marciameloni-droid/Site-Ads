@@ -98,7 +98,7 @@ export default function Services() {
 
                   <a
                     id={`service-cta-${pack.id}`}
-                    href={`https://wa.me/5548999999999?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20a%20solu%C3%A7%C3%A3o%20${encodeURIComponent(pack.title)}%20para%20minha%20empresa.`}
+                    href={`https://wa.me/5511941589474?text=Olá!%20Gostaria%20de%20conversar%20sobre%20a%20solução%20${encodeURIComponent(pack.title)}%20para%20minha%20empresa.`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`w-full py-3 px-4 rounded-xl text-xs font-bold text-center flex items-center justify-center space-x-2 transition-all cursor-pointer ${

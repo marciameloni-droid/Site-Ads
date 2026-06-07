@@ -26,7 +26,8 @@ export default function BriefingForm() {
     ticketPrice: "",
     monthlyBudget: "",
     challenges: "",
-    link: ""
+    businessSummary: "",
+    whatsapp: ""
   });
 
   const [loading, setLoading] = useState(false);
@@ -79,7 +80,9 @@ export default function BriefingForm() {
       !formData.segment ||
       !formData.primaryGoal ||
       !formData.ticketPrice ||
-      !formData.monthlyBudget
+      !formData.monthlyBudget ||
+      !formData.businessSummary ||
+      !formData.whatsapp
     ) {
       setError("Por favor, preencha todos os campos obrigatórios marcados com *");
       return;
@@ -96,15 +99,41 @@ export default function BriefingForm() {
         body: JSON.stringify(formData)
       });
 
-      const data = await response.json();
+      let data: any = null;
+      const contentType = response.headers.get("content-type");
+      if (contentType && contentType.includes("application/json")) {
+        data = await response.json();
+      } else {
+        const textError = await response.text();
+        console.error("Non-JSON API response:", textError);
+        throw new Error(
+          "O servidor retornou uma resposta inválida. Certifique-se de configurar a chave GEMINI_API_KEY no painel de segredos do Google AI Studio para ativar as consultas de IA."
+        );
+      }
 
       if (!response.ok) {
         throw new Error(
-          data.error || "Ocorreu um erro ao calcular seu diagnóstico estratégico. Tente novamente mais tarde."
+          data?.error || "Ocorreu um erro ao calcular seu diagnóstico estratégico. Tente novamente mais tarde."
         );
       }
 
       setResult(data);
+
+      // Auto-trigger WhatsApp link with the client's business detail
+      const waLink = getWhatsAppBookingLink();
+      try {
+        const opened = window.open(waLink, "_blank");
+        if (!opened) {
+          // Fallback if blocked by browser popup blockers
+          setTimeout(() => {
+            window.location.href = waLink;
+          }, 1200);
+        }
+      } catch (e) {
+        setTimeout(() => {
+          window.location.href = waLink;
+        }, 1200);
+      }
     } catch (err: any) {
       console.error(err);
       setError(
@@ -126,16 +155,27 @@ export default function BriefingForm() {
       ticketPrice: "",
       monthlyBudget: "",
       challenges: "",
-      link: ""
+      businessSummary: "",
+      whatsapp: ""
     });
   };
 
   // Prepares the custom WhatsApp Link with the client's information plus recommendation
   const getWhatsAppBookingLink = () => {
-    const message = `Olá! Acabei de gerar meu diagnóstico estratégico IA de tráfego pago no seu site para a empresa "${
-      formData.businessName
-    }" (${formData.segment}). Gostaria de agendar uma auditoria estratégica detalhada de 15 minutos para analisar as minhas campanhas!`;
-    return `https://wa.me/5548999999999?text=${encodeURIComponent(message)}`;
+    const message = `Olá! Acabei de gerar meu diagnóstico estratégico IA de tráfego pago no seu site.
+
+*DADOS DO MEU NEGÓCIO:*
+🏢 *Empresa:* ${formData.businessName || "Não informada"}
+📱 *WhatsApp de Contato:* ${formData.whatsapp || "Não informado"}
+📐 *Setor:* ${formData.segment || "Não informado"}
+📝 *Resumo do Negócio:* ${formData.businessSummary || "Não informado"}
+🎯 *Objetivo:* ${formData.primaryGoal || "Não informado"}
+💎 *Ticket Médio:* R$ ${formData.ticketPrice || "Não informado"}
+💰 *Verba Mensal de Anúncios:* ${formData.monthlyBudget || "Não informado"}
+⚠️ *Desafios Atuais:* ${formData.challenges || "Não especificado"}
+
+Gostaria de agendar minha auditoria estratégica com você para analisarmos esses dados!`;
+    return `https://wa.me/5511941589474?text=${encodeURIComponent(message)}`;
   };
 
   return (
@@ -399,23 +439,24 @@ export default function BriefingForm() {
                 />
               </div>
 
-              {/* Field: Site or Insta link */}
+              {/* Field: WhatsApp para Contato */}
               <div className="space-y-2">
-                <label className="text-xs sm:text-sm font-semibold text-slate-300">
-                  Instagram Comercial ou Link do Site <span className="text-slate-500">(Opcional)</span>
+                <label className="text-xs sm:text-sm font-semibold text-slate-200">
+                  WhatsApp para Contato <span className="text-emerald-400">*</span>
                 </label>
                 <div className="relative">
                   <input
-                    id="briefing-input-link"
-                    type="url"
-                    name="link"
-                    placeholder="Ex: https://instagram.com/empresa"
-                    value={formData.link}
+                    id="briefing-input-whatsapp"
+                    type="tel"
+                    name="whatsapp"
+                    required
+                    placeholder="Ex: (11) 94158-9474"
+                    value={formData.whatsapp}
                     onChange={handleInputChange}
-                    className="w-full pl-4 pr-10 py-3 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:border-sky-500 focus:outline-none transition-all placeholder:text-slate-600"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:border-sky-500 focus:outline-none transition-all placeholder:text-slate-600"
                   />
-                  <div className="absolute top-1/2 right-3.5 -translate-y-1/2 text-slate-600">
-                    <ExternalLink className="w-4.5 h-4.5" />
+                  <div className="absolute top-1/2 left-3.5 -translate-y-1/2 text-slate-600">
+                    <Phone className="w-4 h-4" />
                   </div>
                 </div>
               </div>
@@ -423,7 +464,7 @@ export default function BriefingForm() {
               {/* Field: Average Ticket price */}
               <div className="space-y-2">
                 <label className="text-xs sm:text-sm font-semibold text-slate-200">
-                  Ticket Médio da sua Venda <span className="text-emerald-400">*</span>
+                  Ticket Médio das suas Vendas <span className="text-emerald-400">*</span>
                 </label>
                 <div className="relative">
                   <div className="absolute top-1/2 left-4 -translate-y-1/2 font-semibold text-slate-500 text-sm">
@@ -520,6 +561,24 @@ export default function BriefingForm() {
                   );
                 })}
               </div>
+            </div>
+
+            {/* Textarea: Business Summary */}
+            <div className="space-y-2 text-left">
+              <label className="text-xs sm:text-sm font-semibold text-slate-200">
+                Resumo do seu Negócio (O que você vende, quem é seu cliente e como fatura) <span className="text-emerald-400">*</span>
+              </label>
+              <textarea
+                id="briefing-textarea-businessSummary"
+                name="businessSummary"
+                required
+                rows={3}
+                placeholder="Ex: 'Temos uma clínica odontológica de implantes e facetas com ticket médio de R$3.000. Nosso público-alvo são moradores locais da classe A/B de 35 a 60 anos, e nosso faturamento acontece via agendamento de consultas pelo WhatsApp.'"
+                value={formData.businessSummary}
+                onChange={handleInputChange}
+                className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-white/10 text-white text-sm focus:border-sky-500 focus:outline-none transition-all placeholder:text-slate-700 resize-none"
+              />
+              <span className="block text-[10px] text-slate-500">Ajuda o nosso especialista e a Inteligência Artificial a formular estratégias e criativos sob medida para o seu público.</span>
             </div>
 
             {/* Textarea: Challenges */}

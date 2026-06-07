@@ -3,7 +3,7 @@ import AgencyLogo from "./AgencyLogo";
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative min-h-screen pt-32 pb-20 flex items-center justify-center overflow-hidden text-left">
+    <section id="hero" className="relative min-h-[85vh] pt-24 pb-14 flex items-center justify-center overflow-hidden text-left">
       {/* Decorative Orbs */}
       <div className="absolute top-1/4 left-1/10 w-[300px] h-[300px] rounded-full bg-accent-meta/20 blur-[100px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/10 w-[350px] h-[350px] rounded-full bg-accent-google/10 blur-[120px] pointer-events-none" />
@@ -15,8 +15,8 @@ export default function Hero() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10 flex flex-col items-center">
         
         {/* Giant Custom Agency Logo Display */}
-        <div className="mb-8 transform hover:scale-[1.03] transition-all hover:rotate-2 duration-500 cursor-pointer" title="Digital Ads & Sales Oficial">
-          <AgencyLogo size={160} showText={false} />
+        <div className="mb-5 transform hover:scale-[1.03] transition-all hover:rotate-2 duration-500 cursor-pointer" title="Anúncios Online e Vendas Oficial">
+          <AgencyLogo size={110} showText={false} />
         </div>
 
         {/* Instagram Profile Badge */}

@@ -35,7 +35,8 @@ export interface BriefingFormData {
   ticketPrice: string;
   monthlyBudget: string;
   challenges: string;
-  link: string;
+  businessSummary: string;
+  whatsapp: string;
 }
 
 export interface DiagnosticResult {

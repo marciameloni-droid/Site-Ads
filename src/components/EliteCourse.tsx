@@ -81,7 +81,7 @@ export default function EliteCourse({ onGoBack }: EliteCourseProps) {
             Raio X de Vendas™
           </h2>
           <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#F97316] mt-3">
-            COMO DIAGNOSTICAR SOZINHO ONDE A VENDA QUEBRA
+            COMO DIAGNOSTICAR SOZINHO ONDE AS VENDAS QUEBRAM
           </p>
           <p className="mt-4 text-slate-400 text-sm sm:text-base">
             Pare de "tentar de tudo" e focar nas coisas erradas. O <strong className="text-white">Raio X de Vendas</strong> é um método simplificado em 3 pilares feito para você mapear os pontos cegos e ajustar exatamente onde o seu faturamento trava.
@@ -310,7 +310,7 @@ export default function EliteCourse({ onGoBack }: EliteCourseProps) {
               <div className="flex items-baseline space-x-1 justify-center lg:justify-start">
                 <span className="text-xs text-slate-500 font-bold uppercase mr-1">Apenas</span>
                 <span className="text-slate-400 text-sm font-semibold">R$</span>
-                <span className="text-4xl font-display font-black text-amber-400">297,00</span>
+                <span className="text-4xl font-display font-black text-amber-400">97,00</span>
                 <span className="text-slate-500 text-[10px] font-mono">/ ÚNICO</span>
               </div>
               
